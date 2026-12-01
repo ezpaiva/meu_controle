@@ -4,6 +4,7 @@ import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
 import static androidx.test.espresso.action.ViewActions.replaceText;
+import static androidx.test.espresso.action.ViewActions.scrollTo;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 
 import android.widget.EditText;
@@ -29,7 +30,7 @@ public class CadastroValidacaoTest {
 
     private void clicarCriarConta() {
         onView(withId(R.id.profile_family)).perform(click());
-        onView(withId(R.id.btnCriarConta)).perform(click());
+        onView(withId(R.id.btnCriarConta)).perform(scrollTo(), click());
     }
 
     @Test
