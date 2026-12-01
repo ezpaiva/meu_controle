@@ -17,7 +17,7 @@
     <string name="cadastro_subtitle">Preencha seus dados para começar</string>
     <string name="label_nome">Nome completo</string>
     <string name="hint_nome">João Silva</string>
-    <string name="helper_senha">Use no mínimo 6 caracteres.</string>
+    <string name="helper_senha">Use no mínimo 6 dígitos.</string>
     <string name="label_confirmar_senha">Confirmar senha</string>
     <string name="label_tipo_perfil">Tipo de perfil</string>
     <string name="perfil_individual_title">Perfil Individual</string>
