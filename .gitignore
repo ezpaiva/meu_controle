@@ -25,3 +25,11 @@ gradle/gradle-daemon-jvm.properties
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Segredos e configurações de serviços
+app/google-services.json
+
+# Chaves de assinatura (úteis para gerar APK/AAB assinado, Encontro 41)
+*.jks
+*.keystore
+keystore.properties
