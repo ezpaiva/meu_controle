@@ -589,14 +589,13 @@ Repository
 DAO
 ↓
 Room Database
----
+```
 
-# Equipe
+### Equipe
 
 ### Projeto Integrador ADS – PUC Goiás
-
-- Ezequiel Ribeiro de Paiva
 - Cauê Antônio Gomes de Oliveira
+- Ezequiel Ribeiro de Paiva
 
 ---
 
