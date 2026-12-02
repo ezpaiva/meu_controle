@@ -1,157 +1,605 @@
 # Meu Controle
 
-Aplicativo móvel para controle simples de receitas e despesas pessoais.
+<p align="center">
+  <img src="docs/imagens/logo.png" width="180">
+</p>
 
-## Sobre o projeto
+<h1 align="center">Meu Controle</h1>
 
-O **Meu Controle** é uma aplicação móvel desenvolvida como parte do Projeto Integrador, atividade curricular voltada à aplicação prática dos conhecimentos desenvolvidos ao longo do período.
+<p align="center">
+Aplicativo Android para gerenciamento financeiro pessoal e familiar desenvolvido como Projeto Integrador do curso de Análise e Desenvolvimento de Sistemas da PUC Goiás.
+</p>
 
-O Projeto Integrador tem como proposta o desenvolvimento, em equipe, de uma aplicação móvel de média a alta complexidade, abrangendo o ciclo completo de desenvolvimento de software, desde o levantamento e especificação de requisitos até a implementação, testes, documentação e distribuição.
+---
 
-Dentro desse contexto, o Meu Controle tem como domínio o controle de receitas e despesas pessoais. A aplicação busca oferecer uma forma simples e organizada de registrar e acompanhar movimentações financeiras, utilizando regras de negócio, persistência de dados, integração com serviços externos e recursos nativos do dispositivo.
+# Sobre o Projeto
 
-O desenvolvimento é realizado de forma incremental, com utilização de prototipação, modelagem, controle de versão, documentação técnica e testes.
+O **Meu Controle** é uma aplicação móvel Android desenvolvida para auxiliar usuários no gerenciamento de receitas, despesas, vencimentos, lembretes financeiros e acompanhamento de saldo previsto.
 
-## Problema
+A solução foi projetada para funcionar tanto de forma individual quanto colaborativa, por meio de grupos familiares, permitindo compartilhamento de informações financeiras entre usuários.
 
-Muitas pessoas têm dificuldade para organizar suas receitas e despesas do dia a dia, acompanhar seus gastos e manter um registro claro de suas movimentações financeiras, especialmente em relação a valores, categorias e datas.
+## Proposta de Valor
 
-## Solução
+> **"Registre, acompanhe e organize suas receitas e despesas em um só lugar."**
 
-O aplicativo oferecerá uma forma simples e organizada de registrar, consultar e acompanhar receitas e despesas pessoais em um único lugar, facilitando o controle das movimentações financeiras do usuário.
+---
 
-## Público-alvo
+# Justificativa
 
-- Estudantes;
-- Trabalhadores;
-- Pessoas que desejam organizar e acompanhar suas finanças pessoais.
+Muitas pessoas possuem dificuldades para organizar receitas, despesas e compromissos financeiros, utilizando anotações dispersas, planilhas ou apenas a memória para realizar esse controle.
 
-## Funcionalidades previstas
+O aplicativo Meu Controle foi criado para centralizar essas informações, oferecendo uma ferramenta prática, acessível e integrada para planejamento financeiro pessoal e familiar.
 
-- Cadastro e login de usuários;
-- Controle de acesso por perfil de usuário;
-- Cadastro, consulta, edição e exclusão de receitas;
-- Cadastro, consulta, edição e exclusão de despesas;
-- Classificação das movimentações por categoria;
-- Consulta de movimentações por data;
-- Calendário financeiro;
-- Lembretes de compromissos financeiros;
-- Notificações no dispositivo;
-- Persistência local dos dados;
-- Sincronização de dados;
-- Integração com API externa de data/calendário.
+---
 
-## Tecnologias
+# Objetivo Geral
 
-- **Java** — linguagem principal;
-- **Android Studio** — ambiente de desenvolvimento;
-- **XML** — construção das interfaces;
-- **GitHub** — controle de versão, hospedagem do código e colaboração;
-- **Banco de Dados SQLite** — persistência local;
-- **API Firebase e API Brasil(Feriados Nacionais)** — comunicação com serviços externos.
+Desenvolver uma aplicação móvel Android para gerenciamento financeiro pessoal e familiar, permitindo o controle, acompanhamento e compartilhamento de informações financeiras.
 
-> As tecnologias e bibliotecas poderão ser atualizadas durante o desenvolvimento do projeto.
+## Objetivos Específicos
+
+- Gerenciar receitas e despesas.
+- Organizar movimentações por categorias.
+- Fornecer visão consolidada da situação financeira.
+- Exibir saldo previsto por período.
+- Disponibilizar calendário financeiro.
+- Gerenciar lembretes e notificações.
+- Compartilhar informações por meio de grupos familiares.
+- Sincronizar informações em nuvem.
+- Operar em modo offline-first.
+
+---
+
+# Público-Alvo
+
+- Estudantes
+- Trabalhadores
+- Profissionais autônomos
+- Famílias
+- Pessoas interessadas em educação e planejamento financeiro
+
+---
+
+# Tecnologias Utilizadas
+
+## Aplicativo
+
+- Android Studio 2026.1
+- Java 11
+- XML
+- Material Design 3
+
+## Persistência Local
+
+- Room Database 2.7.2
+- SQLite
+
+## Persistência Remota
+
+- Firebase Authentication
+- Firebase Firestore
+
+## APIs
+
+- BrasilAPI
+
+## Recursos Nativos
+
+- AlarmManager
+- NotificationManagerCompat
+- BootReceiver
 
 ## Arquitetura
 
-O projeto será organizado em camadas, buscando separar as responsabilidades da aplicação:
+- MVVM
+- Repository Pattern
+- DAO Pattern
+- ViewModel
+- LiveData
+
+## Qualidade
+
+- JUnit 4
+- Espresso
+- AndroidX Test
+
+---
+
+# Arquitetura do Sistema
+
+A aplicação utiliza o padrão arquitetural **MVVM (Model-View-ViewModel)**.
 
 ```text
-Interface
-   ↓
-Lógica de apresentação
-   ↓
-Regras de negócio
-   ↓
-Persistência e serviços
+Activity
+↓
+ViewModel
+↓
+Repository
+↓
+DAO
+↓
+Room Database
 ```
----
 
-## Especificação de Requisitos
+### Benefícios
 
-### Convenções
-- **Identificadores:** `RFxx` para Requisitos Funcionais e `RNFxx` para Requisitos Não Funcionais.
-- **Prioridades:** 
-  - **Alta:** Indispensável ao funcionamento do aplicativo e aos requisitos mínimos do projeto.
-  - **Média:** Importante, mas pode ser entregue em uma etapa posterior.
-- **Origem:** `README` (previsto inicialmente) ou `Derivado` (deduzido dos objetivos/fluxos).
+- Separação de responsabilidades.
+- Baixo acoplamento.
+- Facilidade de manutenção.
+- Escalabilidade.
+- Testabilidade.
 
 ---
 
-### Requisitos Funcionais (RF)
+# Modelagem de Dados
 
-| ID | Requisito | Prioridade | Origem |
-| :--- | :--- | :--- | :--- |
-| **Autenticação e Perfis** | | | |
-| **RF01** | O sistema deve permitir o cadastro de usuários informando nome, e-mail e senha. | Alta | README |
-| **RF02** | O sistema deve permitir que o usuário faça login e logout. | Alta | README |
-| **RF03** | O sistema deve restringir as funcionalidades conforme o perfil do usuário (individual ou familiar/compartilhado). | Alta | README |
-| **RF04** | O usuário familiar deve poder convidar ou vincular membros a um grupo compartilhado. | Média | Derivado |
-| **Receitas** | | | |
-| **RF05** | O sistema deve permitir cadastrar uma receita com valor, descrição, data e categoria. | Alta | README |
-| **RF06** | O sistema deve permitir consultar e listar as receitas cadastradas. | Alta | README |
-| **RF07** | O sistema deve permitir editar uma receita. | Alta | README |
-| **RF08** | O sistema deve permitir excluir uma receita, mediante confirmação. | Alta | README |
-| **Despesas** | | | |
-| **RF09** | O sistema deve permitir cadastrar uma despesa com valor, descrição, data e categoria. | Alta | README |
-| **RF10** | O sistema deve permitir consultar e listar as despesas cadastradas. | Alta | README |
-| **RF11** | O sistema deve permitir editar uma despesa. | Alta | README |
-| **RF12** | O sistema deve permitir excluir uma despesa, mediante confirmação. | Alta | README |
-| **Categorias e Consultas** | | | |
-| **RF13** | O sistema deve permitir classificar cada receita e despesa em uma categoria. | Alta | README |
-| **RF14** | O sistema deve oferecer categorias padrão e permitir criar, editar e excluir categorias personalizadas. | Média | Derivado |
-| **RF15** | O sistema deve permitir consultar movimentações por data ou por período. | Alta | README |
-| **RF16** | O sistema deve exibir o resumo financeiro do período (total de receitas, total de despesas e saldo). | Média | Derivado |
-| **Calendário e Lembretes** | | | |
-| **RF17** | O sistema deve exibir um calendário financeiro com as movimentações e os compromissos de cada dia. | Média | README |
-| **RF18** | O sistema deve permitir cadastrar, editar e excluir lembretes de compromissos financeiros (ex: vencimento de contas). | Alta | README |
-| **RF19** | O sistema deve disparar notificações no dispositivo na data e hora dos lembretes. | Alta | README |
-| **Dados e Integração** | | | |
-| **RF20** | O sistema deve armazenar os dados localmente no dispositivo. | Alta | README |
-| **RF21** | O sistema deve sincronizar os dados locais com um servidor remoto. | Alta | README |
-| **RF22** | O sistema deve consumir uma API externa de data/calendário (ex: feriados nacionais, para sinalizar vencimentos em dias não úteis). | Alta | README |
+## Visão Geral
+
+Entidades principais:
+
+- Usuario
+- Conta
+- Categoria
+- Lembrete
+- GrupoFamiliar
+- ConviteFamiliar
+
+## Diagrama de Classes
+
+```mermaid
+classDiagram
+
+class Usuario
+class GrupoFamiliar
+class ConviteFamiliar
+class Conta
+class Categoria
+class Lembrete
+
+Usuario "1" --> "*" Conta
+Usuario "1" --> "0..1" GrupoFamiliar
+GrupoFamiliar "1" --> "*" Conta
+GrupoFamiliar "1" --> "*" Categoria
+GrupoFamiliar "1" --> "*" ConviteFamiliar
+Conta "1" --> "0..1" Lembrete
+Categoria "1" --> "*" Conta
+```
+
+## DER
+
+```mermaid
+erDiagram
+
+USUARIO ||--o{ CONTA : possui
+USUARIO ||--o| GRUPO_FAMILIAR : participa
+GRUPO_FAMILIAR ||--o{ CONTA : compartilha
+GRUPO_FAMILIAR ||--o{ CATEGORIA : compartilha
+GRUPO_FAMILIAR ||--o{ CONVITE_FAMILIAR : gera
+CONTA ||--o| LEMBRETE : gera
+CATEGORIA ||--o{ CONTA : classifica
+```
+
+## Fluxo de Persistência e Sincronização
+
+```mermaid
+flowchart TD
+
+A[Activity]
+B[ViewModel]
+C[Repository]
+D[Room Database]
+E[Sincronizador]
+F[Firebase Firestore]
+
+A --> B
+B --> C
+C --> D
+
+D --> E
+E --> F
+
+F --> E
+E --> D
+```
+
+## Dicionário Simplificado de Dados
+
+| Entidade | Campos Principais |
+|-----------|-----------|
+| Usuario | id, nome, email, perfil, grupoId |
+| Conta | id, descricao, valor, vencimento, categoria, tipo, status |
+| Categoria | id, nome, tipo |
+| Lembrete | id, titulo, mensagem, dataHora |
+| GrupoFamiliar | id, nome |
+| ConviteFamiliar | id, grupoId, emailDestino, status |
+
+## Considerações Técnicas
+
+- Operação Offline-First.
+- Persistência local com Room Database.
+- Sincronização remota com Firebase Firestore.
+- Compartilhamento financeiro familiar.
+- Integração com API externa.
+- Notificações locais automáticas.
 
 ---
 
-### Requisitos Não Funcionais (RNF)
+# Funcionalidades Implementadas
 
-| ID | Categoria | Requisito | Verificação |
-| :--- | :--- | :--- | :--- |
-| **RNF01** | Usabilidade | Interface simples e consistente, com navegação estruturada entre as telas (mínimo de 6 telas funcionais) e registro de movimentação em poucos toques. | Teste de uso e conferência com o protótipo. |
-| **RNF02** | Desempenho | Consultas e listagens locais devem responder em até 2 segundos; o aplicativo deve abrir em até 3 segundos em dispositivo de entrada. | Medição em dispositivo físico. |
-| **RNF03** | Disponibilidade Offline | Todas as operações de CRUD devem funcionar sem internet, com sincronização posterior quando houver conexão. | Teste no modo avião. |
-| **RNF04** | Consistência | A sincronização deve tratar conflitos de edição (prevalecendo a alteração mais recente) sem perda de dados. | Edição simultânea do mesmo registro em dois dispositivos. |
-| **RNF05** | Segurança | Senhas armazenadas apenas com hash, comunicação com o servidor via HTTPS e dados isolados por usuário ou grupo. | Revisão de código e inspeção do tráfego. |
-| **RNF06** | Privacidade | Tratar os dados financeiros conforme a LGPD, coletando apenas o necessário e permitindo excluir a conta e os dados. | Checklist de LGPD e teste de exclusão. |
-| **RNF07** | Integridade dos Dados | Valores monetários sem erro de arredondamento (`BigDecimal` ou inteiros em centavos), com validação de campos e datas. | Testes unitários com valores-limite. |
-| **RNF08** | Compatibilidade | Funcionar em Android a partir de uma versão mínima definida (API 26+) e em diferentes tamanhos de tela. | Execução em emuladores e dispositivos físicos. |
-| **RNF09** | Persistência | Uso do Room (SQLite) como banco de dados local. | Inspeção das entidades e DAOs. |
-| **RNF10** | Manutenibilidade | Arquitetura em camadas (interface, lógica de apresentação, regras de negócio e persistência/serviços), em Java e XML. | Revisão de código. |
-| **RNF11** | Testabilidade | Regras de negócio cobertas por testes unitários e fluxos principais cobertos por testes de interface. | Relatório de testes do Android Studio. |
-| **RNF12** | Versionamento | Código hospedado no GitHub, com histórico de commits de todos os integrantes. | Histórico de contribuições do repositório. |
-| **RNF13** | Distribuição | Geração de pacote instalável (APK ou AAB), com execução comprovada em dispositivo físico. | Instalação e execução em dispositivo físico. |
-| **RNF14** | Localização | Textos em português (`pt-BR`), moeda em real (`R$`) e datas no formato `dd/mm/aaaa`. | Inspeção das telas e do `strings.xml`. |
+## Login
 
----
+<p align="center">
+  <img src="docs/imagens/login.png" width="280">
+</p>
 
-## Rastreabilidade com os Requisitos Mínimos do Projeto
+## Cadastro de Usuário
 
-| Requisito Mínimo do Projeto Integrador | Atendido Por |
-| :--- | :--- |
-| **Mínimo de 6 telas funcionais com navegação estruturada** | `RNF01`, `RF01` a `RF19` (Login/Cadastro, Receitas, Despesas, Categorias, Calendário, Lembretes e Resumo) |
-| **CRUD completo em pelo menos 2 entidades** | `RF05` a `RF08` (Receitas) e `RF09` a `RF12` (Despesas) |
-| **Consumo de pelo menos 1 serviço ou API externa relevante** | `RF22` |
-| **Repositório Git com histórico de contribuições da equipe** | `RNF12` |
-| **Autenticação com pelo menos 2 perfis de usuário distintos** | `RF01` a `RF04` |
-| **Persistência local e remota com sincronização de dados** | `RF20`, `RF21`, `RNF03`, `RNF04`, `RNF09` |
-| **Uso de pelo menos 1 recurso nativo do dispositivo** | `RF19` (Notificações do dispositivo) |
-| **Pacote instalável (APK ou AAB) em dispositivo físico** | `RNF13` |
+<p align="center">
+  <img src="docs/imagens/cadastro.png" width="280">
+</p>
+
+## Dashboard Financeiro
+
+<p align="center">
+  <img src="docs/imagens/dashboard.png" width="280">
+</p>
+
+### Recursos
+
+- Saldo previsto.
+- Receitas.
+- Despesas.
+- Indicadores financeiros.
+- Visão consolidada.
 
 ---
 
-## Premissas e Pendências
+## Receitas
 
-1. **Servidor Remoto:** O `RF21` exige um backend para sincronização (ex: Firebase ou API própria em Node.js/Java), ainda a ser definido. A escolha afetará os requisitos `RF03`, `RF04` e `RNF05`.
-2. **API Externa:** A API de data/calendário do `RF22` precisa ser finalizada e confirmada no ecossistema do projeto.
-3. **Requisitos Derivados:** Os requisitos `RF04`, `RF14` e `RF16` foram derivados e devem ser revalidados formalmente pela equipe.
-4. **Metas Numéricas:** As metas de tempo de resposta (`RNF02`) e versão mínima do Android (`RNF08`) deverão ser validadas durante os testes em dispositivos físicos.
+<p align="center">
+  <img src="docs/imagens/receitas.png" width="280">
+</p>
+
+<p align="center">
+  <img src="docs/imagens/nova-receita.png" width="280">
+</p>
+
+### Recursos
+
+- Cadastro.
+- Consulta.
+- Alteração.
+- Exclusão.
+- Busca.
+- Filtro por categoria.
+- Lembretes.
+
+---
+
+## Despesas
+
+<p align="center">
+  <img src="docs/imagens/despesas.png" width="280">
+</p>
+
+<p align="center">
+  <img src="docs/imagens/nova-despesa.png" width="280">
+</p>
+
+### Recursos
+
+- Cadastro.
+- Consulta.
+- Alteração.
+- Exclusão.
+- Busca.
+- Filtros.
+- Lembretes.
+
+---
+
+## Categorias
+
+<p align="center">
+  <img src="docs/imagens/categorias.png" width="280">
+</p>
+
+### Recursos
+
+- Categorias padrão.
+- Categorias personalizadas.
+- Busca.
+- Organização por tipo.
+
+---
+
+## Calendário Financeiro
+
+<p align="center">
+  <img src="docs/imagens/calendario.png" width="280">
+</p>
+
+### Recursos
+
+- Visualização por data.
+- Integração com feriados nacionais.
+- Controle de vencimentos.
+- Acesso aos lembretes.
+
+---
+
+## Perfil Individual
+
+<p align="center">
+  <img src="docs/imagens/perfil-individual.png" width="280">
+</p>
+
+---
+
+## Perfil Familiar
+
+<p align="center">
+  <img src="docs/imagens/perfil-familiar.png" width="280">
+</p>
+
+### Recursos
+
+- Compartilhamento financeiro.
+- Gestão de membros.
+- Convites.
+- Saída do grupo.
+- Visão compartilhada de receitas, despesas e lembretes.
+
+---
+
+## Convites Familiares
+
+### Adicionar Membro
+
+<p align="center">
+  <img src="docs/imagens/convite-familiar.png" width="280">
+</p>
+
+### Aceitar Convite
+
+<p align="center">
+  <img src="docs/imagens/aceite-convite.png" width="280">
+</p>
+
+---
+
+# Integrações
+
+## Firebase Authentication
+
+- Cadastro de usuários.
+- Login.
+- Persistência de sessão.
+- Controle de autenticação.
+
+## Firebase Firestore
+
+- Persistência remota.
+- Sincronização em nuvem.
+- Compartilhamento familiar.
+
+## BrasilAPI
+
+- Consulta de feriados nacionais.
+- Integração com calendário financeiro.
+
+---
+
+# Recursos Nativos
+
+## AlarmManager
+
+Responsável pelo agendamento de lembretes financeiros.
+
+## NotificationManagerCompat
+
+Responsável pela exibição das notificações locais.
+
+## BootReceiver
+
+Responsável pela restauração automática dos alarmes após reinicialização do dispositivo.
+
+---
+
+# Como Executar o Projeto
+
+## Pré-requisitos
+
+- Android Studio 2026.1+
+- JDK 11
+- Android SDK API 26+
+- Firebase configurado
+
+## Clonar o Repositório
+
+```bash
+git clone https://github.com/ezpaiva/meu_controle.git
+```
+
+## Abrir o Projeto
+
+- File → Open
+- Selecionar a pasta do projeto
+- Aguardar sincronização do Gradle
+
+## Configurar Firebase
+
+Adicionar o arquivo:
+
+```text
+app/google-services.json
+```
+
+O arquivo não deve ser versionado.
+
+## Executar
+
+Selecionar um emulador ou dispositivo físico e clicar em:
+
+```text
+Run ▶
+```
+
+---
+
+# Estrutura do Projeto
+
+```text
+br.com.meucontrole
+
+├── activities
+├── adapters
+├── dao
+├── database
+├── models
+├── repositories
+├── services
+├── viewmodels
+├── utils
+├── interfaces
+└── config
+```
+
+---
+
+# Testes
+
+## Testes Unitários
+
+- Regras de negócio.
+- Utilitários.
+- Formatações.
+- Validações.
+
+## Testes Instrumentados
+
+- Navegação.
+- Interface.
+- Persistência.
+
+## Resultado
+
+✅ Todos os testes executados com sucesso.
+
+---
+
+# Requisitos Acadêmicos Atendidos
+
+| Requisito | Descrição | Status |
+|-----------|-----------|---------|
+| R1 | Mínimo de 6 telas funcionais para navegação e utilização do sistema | ✅ |
+| R2 | Autenticação com dois perfis distintos (Individual e Familiar) | ✅ |
+| R3 | CRUD completo em pelo menos duas entidades do sistema | ✅ |
+| R4 | Implementação de regras de negócio não triviais | ✅ |
+| R5 | Persistência local dos dados utilizando banco de dados embarcado | ✅ |
+| R6 | Persistência remota e sincronização em nuvem | ✅ |
+| R7 | Integração com API externa | ✅ |
+| R8 | Utilização de recursos nativos do dispositivo Android | ✅ |
+| R9 | Implementação de filtros, busca e visão consolidada dos dados | ✅ |
+| R10 | Tratamento de erros, estados de carregamento e estados vazios | ✅ |
+| R11 | Usabilidade, acessibilidade e suporte aos temas claro e escuro | ✅ |
+| R12 | Arquitetura organizada em camadas (MVVM, Repository e DAO Pattern) | ✅ |
+| R13 | Controle de versão utilizando Git e GitHub | ✅ |
+| R14 | Geração de APK/AAB e validação em dispositivo físico | ✅ |
+
+
+
+### R1 – Múltiplas Telas Funcionais
+- Login
+- Cadastro
+- Dashboard
+- Receitas
+- Despesas
+- Calendário
+- Categorias
+- Perfil Individual
+- Perfil Familiar
+- Lembretes
+
+### R2 – Dois Perfis de Usuário
+- Perfil Individual
+- Perfil Familiar com compartilhamento financeiro
+
+### R3 – CRUD Completo
+**Entidades contempladas:**
+- Receitas
+- Despesas
+- Categorias
+- Lembretes
+
+### R4 – Regras de Negócio
+- Armazenamento monetário em centavos
+- Compartilhamento por grupo familiar
+- Categorias padrão não removíveis
+- Notificações automáticas para lembretes financeiros
+- Controle de acesso por perfil
+
+### R5 – Persistência Local
+- Room Database
+- SQLite
+- Operação Offline-First
+
+### R6 – Persistência Remota
+- Firebase Authentication
+- Firebase Firestore
+- Sincronização de dados
+- Compartilhamento familiar
+
+### R7 – Integração Externa
+- BrasilAPI para consulta de feriados nacionais
+
+### R8 – Recursos Nativos
+- NotificationManagerCompat
+- AlarmManager
+- BootReceiver
+
+### R9 – Busca e Visão Consolidada
+- Busca textual
+- Filtro por categoria
+- Dashboard Financeiro
+- Calendário Financeiro
+
+### R10 – Tratamento de Erros
+- Validação de formulários
+- Campos obrigatórios
+- Estados vazios
+- Tratamento de falhas de autenticação
+- Tratamento de falhas de sincronização
+
+### R11 – Usabilidade
+- Material Design 3
+- Tema Claro/Escuro
+- Navegação simplificada
+- Componentes acessíveis
+
+### R12 – Arquitetura em Camadas
+
+```text
+Activity
+↓
+ViewModel
+↓
+Repository
+↓
+DAO
+↓
+Room Database
+---
+
+# Equipe
+
+### Projeto Integrador ADS – PUC Goiás
+
+- Ezequiel Ribeiro de Paiva
+- Cauê Antônio Gomes de Oliveira
+
+---
+
+# Licença
+
+Projeto acadêmico desenvolvido para fins educacionais na Pontifícia Universidade Católica de Goiás (PUC Goiás).
